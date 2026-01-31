@@ -28,7 +28,7 @@ int main(void)
     printf("%d,%d\n",p3.x, p3.y);
 
     // Arrow Operator -> when dealing with a pointer to a struct
-    Point *ptr1 = &p3;
+    Point* ptr1 = &p3;
     ptr1 -> x = 555;
     ptr1 -> y = 666;
     printf("%d,%d\n",ptr1->x, ptr1->y);
@@ -38,24 +38,28 @@ int main(void)
     struct Node
     {
         int value;
-        Node *next;
+        Node* next;
     };
 
     Node a, b, c; // a pointer needs to point at an address or NULL
-    Node *ptr_a = &a;
-    Node *ptr_b = &b;
-    Node *ptr_c = &c;
+    Node* ptr_a = &a;
+    Node* ptr_b = &b;
+    Node* ptr_c = &c;
 
     ptr_a->value = 1;
     ptr_a->next = ptr_b;
 
     ptr_b->value = 2;
-    ptr_b->next = ptr_b;
+    ptr_b->next = ptr_c;
 
     ptr_c->value = 3;
     ptr_c->next = NULL;
 
-    printf("%d\n",ptr_a->value);
+
+    printf("%d or ",(*ptr_a).value); // this is valid but ugly
+    printf("%d\n",ptr_a->value); // this is better looking
     printf("%d\n",ptr_a->next->value);
     printf("%d\n",ptr_a->next->next->value);
+
+    printf("%d\n",*(ptr_a->next->next) ); // dereference the whole pointer, how does this get 'value'
 }
